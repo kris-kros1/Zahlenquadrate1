@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Setze die richtigen Ergebnisse ein</title>
+<style>
+body{font-family:Arial;text-align:center}
+table{border-collapse:collapse;margin:auto}
+td,th{border:1px solid #999;width:80px;height:60px;font-size:22px;text-align:center}
+th{background:#e6d39a}
+.corner{background:#f3c331}
+
+.field{background:#e8e8ef;cursor:pointer}
+
+.pool{
+margin-top:20px;
+}
+
+.number{
+display:inline-block;
+padding:10px 15px;
+margin:5px;
+background:#9ecbff;
+border-radius:6px;
+cursor:pointer;
+font-size:20px;
+}
+
+.selected{
+background:#4da3ff;
+color:white;
+}
+
+button{margin-top:15px;padding:8px 16px;font-size:16px}
+</style>
+</head>
+
+<body>
+
+<h2>Setze die richtigen Ergebnisse ein</h2>
+<p>Wähle eine Zahl und klicke auf das passende Feld.</p>
+
+<table>
+<tr>
+<th class="corner">−</th>
+<th>3</th>
+<th>2</th>
+</tr>
+
+<tr>
+<th>4</th>
+<td class="field" data-correct="1"></td>
+<td class="field" data-correct="2"></td>
+</tr>
+
+<tr>
+<th>15</th>
+<td class="field" data-correct="12"></td>
+<td class="field" data-correct="13"></td>
+</tr>
+</table>
+
+<div class="pool">
+<div class="number">1</div>
+<div class="number">2</div>
+<div class="number">12</div>
+<div class="number">13</div>
+</div>
+
+<button onclick="check()">Überprüfen</button>
+
+<p id="result"></p>
+
+<script>
+let selected = null;
+
+document.querySelectorAll(".number").forEach(n=>{
+n.onclick=function(){
+document.querySelectorAll(".number").forEach(x=>x.classList.remove("selected"));
+this.classList.add("selected");
+selected=this.innerText;
+}
+})
+
+document.querySelectorAll(".field").forEach(f=>{
+f.onclick=function(){
+if(selected){
+this.innerText=selected;
+}
+}
+})
+
+function check(){
+let correct=true;
+
+document.querySelectorAll(".field").forEach(f=>{
+if(f.innerText!=f.dataset.correct){
+correct=false;
+}
+})
+
+document.getElementById("result").innerHTML=
+correct ? "✅ Alles richtig!" : "❌ Versuche es noch einmal.";
+}
+</script>
+
+</body>
+</html>
